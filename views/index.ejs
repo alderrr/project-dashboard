@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+  <%- include("components/header") %>
+
+  <body class="bg-slate-100">
+    <div class="flex min-h-screen">
+      <%- include("components/sidebar") %>
+
+      <main class="flex-1">
+        <%- include("components/navbar") %>
+
+        <section class="p-6 lg:p-8">
+          <div class="mb-8">
+            <h1 class="text-3xl font-bold text-slate-900">Dashboard Overview</h1>
+            <p class="text-slate-500 mt-2">
+              Monitor hotel performance, bookings, revenue, and guest experience.
+            </p>
+          </div>
+
+          <!-- Stats -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6 mb-8">
+            <% dashboardData.stats.forEach(function(stat) { %>
+              <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200">
+                <div class="flex items-start justify-between">
+                  <div>
+                    <p class="text-sm text-slate-500"><%= stat.label %></p>
+                    <h3 class="text-3xl font-bold text-slate-900 mt-2"><%= stat.value %></h3>
+                  </div>
+
+                  <div class="w-12 h-12 rounded-2xl bg-slate-100 flex items-center justify-center text-2xl">
+                    <%= stat.icon %>
+                  </div>
+                </div>
+
+                <p class="text-sm text-emerald-600 font-semibold mt-4">
+                  <%= stat.change %> from last month
+                </p>
+              </div>
+            <% }) %>
+          </div>
+
+          <div class="grid grid-cols-1 xl:grid-cols-3 gap-6">
+            <!-- Chart Mockup -->
+            <div class="xl:col-span-2 bg-white rounded-3xl p-6 shadow-sm border border-slate-200">
+              <div class="flex items-center justify-between mb-6">
+                <div>
+                  <h3 class="text-lg font-bold text-slate-900">Revenue Performance</h3>
+                  <p class="text-sm text-slate-500">Monthly revenue mockup chart</p>
+                </div>
+
+                <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-700 text-sm font-medium">
+                  +12.4%
+                </span>
+              </div>
+
+              <div class="chart-bars">
+                <div style="height: 45%"></div>
+                <div style="height: 65%"></div>
+                <div style="height: 50%"></div>
+                <div style="height: 80%"></div>
+                <div style="height: 70%"></div>
+                <div style="height: 90%"></div>
+                <div style="height: 76%"></div>
+              </div>
+
+              <div class="grid grid-cols-7 text-xs text-slate-400 mt-4">
+                <span>Mon</span>
+                <span>Tue</span>
+                <span>Wed</span>
+                <span>Thu</span>
+                <span>Fri</span>
+                <span>Sat</span>
+                <span>Sun</span>
+              </div>
+            </div>
+
+            <!-- Guest Satisfaction -->
+            <div class="bg-slate-950 text-white rounded-3xl p-6 shadow-sm">
+              <h3 class="text-lg font-bold">Guest Satisfaction</h3>
+              <p class="text-sm text-slate-400 mt-1">Current review score</p>
+
+              <div class="mt-8 flex items-end gap-3">
+                <span class="text-6xl font-bold">4.8</span>
+                <span class="text-slate-400 mb-2">/ 5.0</span>
+              </div>
+
+              <div class="mt-6 space-y-3">
+                <div>
+                  <div class="flex justify-between text-sm mb-1">
+                    <span>Service</span>
+                    <span>96%</span>
+                  </div>
+                  <div class="h-2 bg-white/10 rounded-full">
+                    <div class="h-2 bg-white rounded-full" style="width: 96%"></div>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="flex justify-between text-sm mb-1">
+                    <span>Cleanliness</span>
+                    <span>92%</span>
+                  </div>
+                  <div class="h-2 bg-white/10 rounded-full">
+                    <div class="h-2 bg-white rounded-full" style="width: 92%"></div>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="flex justify-between text-sm mb-1">
+                    <span>Facilities</span>
+                    <span>88%</span>
+                  </div>
+                  <div class="h-2 bg-white/10 rounded-full">
+                    <div class="h-2 bg-white rounded-full" style="width: 88%"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bookings Table -->
+          <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200 mt-6">
+            <div class="flex items-center justify-between mb-6">
+              <div>
+                <h3 class="text-lg font-bold text-slate-900">Recent Bookings</h3>
+                <p class="text-sm text-slate-500">Latest guest reservations</p>
+              </div>
+
+              <button class="px-4 py-2 rounded-xl bg-slate-900 text-white text-sm font-medium">
+                View All
+              </button>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead>
+                  <tr class="text-sm text-slate-500 border-b border-slate-200">
+                    <th class="pb-3 font-medium">Guest</th>
+                    <th class="pb-3 font-medium">Room</th>
+                    <th class="pb-3 font-medium">Check-in</th>
+                    <th class="pb-3 font-medium">Status</th>
+                    <th class="pb-3 font-medium text-right">Amount</th>
+                  </tr>
+                </thead>
+
+                <tbody>
+                  <% dashboardData.bookings.forEach(function(booking) { %>
+                    <tr class="border-b border-slate-100">
+                      <td class="py-4 font-medium text-slate-900"><%= booking.guest %></td>
+                      <td class="py-4 text-slate-600"><%= booking.room %></td>
+                      <td class="py-4 text-slate-600"><%= booking.checkIn %></td>
+                      <td class="py-4">
+                        <span class="px-3 py-1 rounded-full text-xs font-semibold <%= booking.status === 'Confirmed' ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700' %>">
+                          <%= booking.status %>
+                        </span>
+                      </td>
+                      <td class="py-4 text-right font-semibold text-slate-900"><%= booking.amount %></td>
+                    </tr>
+                  <% }) %>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>
